@@ -1,0 +1,116 @@
+<html>
+<body>
+<script>
+
+/* ===== Завдання 3 ===== */
+
+function wash() {
+  return new Promise(function(resolve){
+    setTimeout(function(){
+      console.log("Посуд вимито");
+      resolve();
+    }, 2000);
+  });
+}
+
+function clean() {
+  return new Promise(function(resolve){
+    setTimeout(function(){
+      console.log("Кімнату прибрано");
+      resolve();
+    }, 4000);
+  });
+}
+
+function cook() {
+  return new Promise(function(resolve){
+    setTimeout(function(){
+      console.log("Вечеря приготована");
+      resolve();
+    }, 7000);
+  });
+}
+
+async function doAll() {
+  try {
+    await wash();
+    await clean();
+    await cook();
+    console.log("Усі справи виконані!");
+  } catch(e) {
+    console.log("Помилка");
+  }
+}
+
+doAll();
+
+
+
+/* ===== Завдання 5 ===== */
+
+function multiplyAsync(a, b) {
+  return new Promise(function(resolve, reject){
+
+    setTimeout(function(){
+
+      if(typeof a !== "number" || typeof b !== "number"){
+        reject("Неправильні дані");
+        return;
+      }
+
+      resolve(a * b);
+
+    }, 2000);
+
+  });
+}
+
+async function multiplyMain(){
+  try {
+    let res = await multiplyAsync(6, 9);
+    console.log("Результат:", res);
+  } catch(e){
+    console.log(e);
+  }
+}
+
+multiplyMain();
+
+
+
+/* ===== Сортування ===== */
+
+function sortArray(arr){
+
+  return new Promise(function(resolve, reject){
+
+    if(!Array.isArray(arr) || arr.length === 0){
+      reject("Масив порожній");
+      return;
+    }
+
+    setTimeout(function(){
+
+      let copy = arr.slice();
+      copy.sort(function(a,b){
+        return a - b;
+      });
+
+      resolve(copy);
+
+    }, 2000);
+
+  });
+}
+
+sortArray([3,1,4,2,5])
+  .then(function(r){
+    console.log("Відсортований:", r);
+  })
+  .catch(function(e){
+    console.log(e);
+  });
+
+</script>
+</body>
+</html>
